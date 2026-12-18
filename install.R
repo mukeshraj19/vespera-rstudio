@@ -30,7 +30,24 @@ local({
     )
 
     if (!is.null(add_fn)) {
-      add_fn(tmp, apply = t$apply, force = TRUE)
+      tryCatch(
+        add_fn(tmp, apply = t$apply, force = TRUE),
+        error = function(e) {
+          if (grepl("Permission|check file system permissions", conditionMessage(e), ignore.case = TRUE) &&
+              Sys.info()[["sysname"]] != "Windows") {
+            stop(
+              "\nYour macOS/Linux '~/.config' folder is owned by root (a common Homebrew/sudo quirk).\n",
+              "Quick fix:\n",
+              "  1. Click the 'Terminal' tab right next to 'Console' in RStudio and run:\n",
+              "       sudo chown -R \"$USER\" ~/.config\n",
+              "  2. Switch back to 'Console' and re-run:\n",
+              "       source(\"https://raw.githubusercontent.com/mukeshraj19/vespera-rstudio/main/install.R\")",
+              call. = FALSE
+            )
+          }
+          stop(e)
+        }
+      )
     } else {
       # Fallback if run from plain R terminal outside RStudio
       appdata <- Sys.getenv("APPDATA", unset = "")

@@ -20,6 +20,9 @@ source("https://raw.githubusercontent.com/mukeshraj19/vespera-rstudio/main/insta
 
 That's it—it downloads and activates **Vespera** (and also installs **Vespera Stealth**) immediately with zero CRAN dependencies!
 
+> **macOS Troubleshooting (`cannot create dir '~/.config/rstudio', reason 'Permission denied'`)**:
+> On some Macs, a past `sudo` command leaves `~/.config` owned by `root`. Click RStudio's **Terminal** tab (next to Console), run `sudo chown -R "$USER" ~/.config`, then re-run the `source(...)` line in **Console**.
+
 ---
 
 ## Included Variants
